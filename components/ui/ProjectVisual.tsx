@@ -160,7 +160,7 @@ function JobAgentVisual() {
           <text x="518" y={82 + i * 77} textAnchor="middle" fill="var(--color-ink-2)" fontSize="10.5" fontFamily="var(--font-body)">{label}</text>
         </g>
       ))}
-      <text x="310" y="302" textAnchor="middle" fill="var(--color-muted)" fontSize="11" fontFamily="var(--font-body)">CONCEPTUAL ARCHITECTURE · APPLICATIONS REMAIN IN THE CANDIDATE'S HANDS</text>
+      <text x="310" y="302" textAnchor="middle" fill="var(--color-muted)" fontSize="11" fontFamily="var(--font-body)">CONCEPTUAL ARCHITECTURE · APPLICATIONS REMAIN IN THE CANDIDATE&apos;S HANDS</text>
     </svg>
   )
 }
