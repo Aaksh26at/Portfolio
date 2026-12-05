@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ArrowDownRight, ArrowUpRight, Check, FileInput, MapPin, Workflow } from 'lucide-react'
 import { portfolio } from '@/data/portfolio'
 import { MagneticButton } from '@/components/ui/MagneticButton'
@@ -24,7 +25,7 @@ export function Introduction({ profile = defaultContent.profile }: { profile?: S
             <div className="workflow-step workflow-step--active"><Workflow size={18} aria-hidden="true" /><div><strong>Validate & review</strong><span>Python rules. Human decisions.</span></div><span className="step-number">02</span></div>
             <div className="workflow-connector" aria-hidden="true" />
             <div className="workflow-step"><Check size={18} aria-hidden="true" /><div><strong>Deliver useful output</strong><span>Tally entries, reports, next steps</span></div><span className="step-number">03</span></div>
-          </div><a className="workflow-link" href="/projects/kalash-accounts">Inside Kalash Accounts<ArrowUpRight size={16} aria-hidden="true" /></a><p className="workflow-note">Architecture illustration · internal company project</p>
+          </div><Link className="workflow-link" href="/projects/kalash-accounts">Inside Kalash Accounts<ArrowUpRight size={16} aria-hidden="true" /></Link><p className="workflow-note">Architecture illustration · internal company project</p>
         </aside></div>
         <div className="hero-bottom"><span className="font-mono text-xs uppercase tracking-widest">Built with purpose</span><ul aria-label="Core technologies">{['Python', 'Flask', 'PySide6', 'TallyPrime', 'Gemini', 'Supabase'].map(tool => <li key={tool}>{tool}</li>)}</ul><a href="#projects" className="hero-scroll">Selected work<ArrowDownRight size={16} aria-hidden="true" /></a></div>
       </div>
