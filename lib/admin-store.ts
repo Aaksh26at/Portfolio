@@ -6,14 +6,24 @@ export class StoreUnavailable extends Error {}
 export function storageConfigured() { return !!process.env.PORTFOLIO_SUPABASE_URL && !!process.env.PORTFOLIO_SUPABASE_SERVICE_ROLE_KEY }
 export async function database(path: string, init: RequestInit = {}) {
   const base = process.env.PORTFOLIO_SUPABASE_URL?.replace(/\/$/, '')
-  const key = process.env.PORTFOLIO_SUPABASE_SERVICE_ROLE_KEY
+  const key = process.env.PORTFOLIO_SUPABASE_SERVICE_ROLE_KEY?.trim()
   if (!base || !key || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base)) throw new StoreUnavailable('Admin database is not configured.')
   let response: Response
   try {
-    response = await fetch(`${base}/rest/v1/${path}`, { ...init, cache: 'no-store', signal: AbortSignal.timeout(6000),
+    response = await fetch(`${base}/rest/v1/${path}`, { ...init, cache: 'no-store', signal: AbortSignal.timeout(15000),
       headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...init.headers } })
-  } catch { throw new StoreUnavailable('Admin database could not be reached. Please retry.') }
-  if (!response.ok) throw new StoreUnavailable('Admin database request failed. Check configuration and run the setup SQL.')
+  } catch (error) {
+    const cause = error instanceof Error ? error.cause : undefined
+    const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : undefined
+    const reason = typeof code === 'string' && /^[A-Z_0-9]{1,40}$/.test(code)
+      ? code : error instanceof Error && error.name === 'TimeoutError' ? 'timeout' : 'fetch_failed'
+    console.error('[portfolio-db] Connection failed', reason)
+    throw new StoreUnavailable('Admin database could not be reached. Please retry.')
+  }
+  if (!response.ok) {
+    console.error('[portfolio-db] Supabase returned HTTP', response.status)
+    throw new StoreUnavailable('Admin database request failed. Check configuration and run the setup SQL.')
+  }
   return response
 }
 export type ContentRecord = { content: SiteContent; updated_at: string | null; revision: number; source: 'database' | 'built-in' }
