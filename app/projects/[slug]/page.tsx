@@ -9,6 +9,7 @@ import { MagneticButton } from '@/components/ui/MagneticButton'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Stat } from '@/components/ui/Stat'
+import { KalashWalkthrough } from '@/components/ui/KalashWalkthrough'
 import { ProjectVisual } from '@/components/ui/ProjectVisual'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -112,6 +113,8 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   <ProjectVisual project={project} />
                 </div>
               </Reveal>
+
+              {project.slug === 'kalash-accounts' && <KalashWalkthrough />}
 
               {project.metrics.length > 0 ? (
                 <Reveal variant="fade-rise" delay={0.08}>
