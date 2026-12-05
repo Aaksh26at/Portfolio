@@ -1,7 +1,7 @@
 import { portfolio } from '@/data/portfolio'
 import type { Project } from '@/types'
 
-export type ManagedProject = Project & { published: boolean; category: 'Automation' | 'AI & web' | 'Data science' }
+export type ManagedProject = Project & { githubRepoId?: number; published: boolean; category: 'Automation' | 'AI & web' | 'Data science' }
 export type SiteContent = {
   profile: { name: string; role: string; location: string; email: string; phone: string; availability: string; heading: string; headingAccent: string; introduction: string; about: string }
   projects: ManagedProject[]
@@ -58,6 +58,7 @@ export function validateContent(raw: unknown): SiteContent {
       }
     }
     return {
+      ...(p.githubRepoId && Number.isSafeInteger(p.githubRepoId) && p.githubRepoId > 0 ? { githubRepoId: p.githubRepoId } : {}),
       slug, title: text(p.title, 180), year: text(p.year, 20), status: p.status, featured: p.featured, published: p.published, category: p.category,
       tagline: text(p.tagline, 1000, p.published), description: text(p.description, 5000, p.published), problem: text(p.problem, 10000, p.published), approach: text(p.approach, 10000, p.published),
       keyResult: text(p.keyResult, 1500, p.published), technologies: strings(p.technologies, 30), achievements: strings(p.achievements, 30), accent: p.accent,
