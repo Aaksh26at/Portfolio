@@ -8,6 +8,10 @@ export async function database(path: string, init: RequestInit = {}) {
   const base = process.env.PORTFOLIO_SUPABASE_URL?.replace(/\/$/, '')
   const key = process.env.PORTFOLIO_SUPABASE_SERVICE_ROLE_KEY?.trim()
   if (!base || !key || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base)) throw new StoreUnavailable('Admin database is not configured.')
+  if (!/^[A-Za-z0-9._-]+$/.test(key)) {
+    console.error('[portfolio-db] Invalid API key characters')
+    throw new StoreUnavailable('The configured Supabase key has invalid characters.')
+  }
   let response: Response
   try {
     response = await fetch(`${base}/rest/v1/${path}`, { ...init, cache: 'no-store', signal: AbortSignal.timeout(15000),
