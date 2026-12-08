@@ -12,7 +12,7 @@ export const defaultContent: SiteContent = {
     name: portfolio.person.name, role: portfolio.person.role, location: portfolio.person.location,
     email: portfolio.contact.email, phone: portfolio.contact.phone,
     availability: 'Open to Python & automation roles', heading: 'Less repetitive work.', headingAccent: 'More useful software.',
-    introduction: 'I build Python applications that connect the tools people use every day. Accounting workflows, AI agents and document automation — built around a real problem.',
+    introduction: 'I build Python tools for accounting teams. At Kalash Group, I built a desktop app that turns bank statement entries into reviewed Tally vouchers.',
     about: portfolio.about.paragraphs.join('\n\n'),
   },
   projects: portfolio.projects.map(project => ({ ...project, published: true,

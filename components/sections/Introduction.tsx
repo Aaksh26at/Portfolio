@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { ArrowDownRight, ArrowUpRight, Check, FileInput, MapPin, Workflow } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Check, FileInput, MapPin, Play, Workflow } from 'lucide-react'
 import { portfolio } from '@/data/portfolio'
 import { MagneticButton } from '@/components/ui/MagneticButton'
 import { ResumeButton } from '@/components/ui/ResumeButton'
 import { defaultContent, type SiteContent } from '@/lib/admin-content'
 
-export function Introduction({ profile = defaultContent.profile }: { profile?: SiteContent['profile'] }) {
+export function Introduction({ profile = defaultContent.profile, showTallyDemo }: { showTallyDemo: boolean; profile?: SiteContent['profile'] }) {
   return (
     <section id="home" aria-label="Introduction" className="section section--hero surface surface--paper new-hero">
       <div className="container-page">
@@ -14,7 +14,11 @@ export function Introduction({ profile = defaultContent.profile }: { profile?: S
           <p className="hero-intro">Hello, I’m {profile.name}.</p>
           <h1 className="hero-title">{profile.heading}<br /><span>{profile.headingAccent}</span></h1>
           <p className="hero-copy">{profile.introduction}</p>
-          <div className="mt-8 flex flex-wrap gap-3"><MagneticButton href="#projects" variant="primary" size="lg" magnet={0}>Explore my work<ArrowDownRight className="h-4 w-4" aria-hidden="true" /></MagneticButton><ResumeButton variant="ghost" /></div>
+          <div className="mt-8 flex flex-wrap gap-3">{showTallyDemo && (
+              <MagneticButton href="/projects/kalash-accounts#demo" variant="primary" size="lg" magnet={0}>
+                <Play className="h-4 w-4" aria-hidden="true" />Watch 48-sec Tally demo
+              </MagneticButton>
+            )}<MagneticButton href="#projects" variant={showTallyDemo ? "ghost" : "primary"} size="lg" magnet={0}>Explore my work<ArrowDownRight className="h-4 w-4" aria-hidden="true" /></MagneticButton><ResumeButton variant="ghost" /></div>
           <div className="hero-location"><MapPin size={14} aria-hidden="true" />{profile.location}<span aria-hidden="true">/</span>{profile.role}</div>
         </div><aside className="workflow-plate" aria-label="Illustrated accounting workflow">
           <div className="workflow-topline"><span className="workflow-symbol" aria-hidden="true"><Workflow size={20} /></span><span>From manual to connected</span><span className="font-mono text-xs">01 / 03</span></div>
