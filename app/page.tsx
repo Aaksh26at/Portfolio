@@ -12,5 +12,5 @@ import { publicContent } from '@/lib/admin-store'
 export const dynamic = 'force-dynamic'
 export default async function HomePage() {
   const content = await publicContent()
-  return <><Header /><main id="main"><Introduction showTallyDemo={content.projects.some(p => p.published && p.slug === 'kalash-accounts')} profile={content.profile} /><RecruiterBrief location={content.profile.location} /><SelectedWork projects={content.projects.filter(p => p.published)} /><Experience /><Skills /><Background about={content.profile.about} /><Contact publicContact={{ email: content.profile.email, phone: content.profile.phone, location: content.profile.location }} /></main><Footer /></>
+  return <><Header /><main id="main"><Introduction showTallyDemo={content.projects.some(p => p.published && p.slug === 'kalash-accounts')} profile={content.profile} /><SelectedWork projects={content.projects.filter(p => p.published)} /><RecruiterBrief location={content.profile.location} /><Experience /><Skills /><Background about={content.profile.about} /><Contact publicContact={{ email: content.profile.email, phone: content.profile.phone, location: content.profile.location }} /></main><Footer /></>
 }
