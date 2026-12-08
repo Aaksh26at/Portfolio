@@ -15,7 +15,7 @@ export const siteConfig = {
   name: 'Aakshat Agarwal',
   title: 'Aakshat Agarwal | AI Automation & Python Developer',
   description:
-    'Aakshat Agarwal is an AI Automation Developer at Kalash Group and a Data Analyst in Jaipur, India. He builds a TallyPrime accounting platform, deployed AI tools, document automations and data-driven applications.',
+    'Explore Aakshat Agarwal’s Python and AI automation projects in Jaipur, including a TallyPrime voucher demo, document workflows and deployed applications.',
   url: siteUrl,
   keywords: [
     'Aakshat Agarwal',

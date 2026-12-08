@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) return { title: 'Project not found' }
   return {
     title: project.title,
-    description: project.description,
+    description: project.tagline || project.description,
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
@@ -37,13 +37,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'article',
       url: `/projects/${project.slug}`,
       title: `${project.title} — Aakshat Agarwal`,
-      description: project.description,
+      description: project.tagline || project.description,
       images: ['/opengraph-image'],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${project.title} — Aakshat Agarwal`,
-      description: project.description,
+      description: project.tagline || project.description,
       images: ['/opengraph-image'],
     },
   }
