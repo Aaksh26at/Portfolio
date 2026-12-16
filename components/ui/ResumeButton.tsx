@@ -8,14 +8,16 @@ import { track } from '@/lib/analytics'
 interface ResumeButtonProps {
   variant?: 'primary' | 'ghost' | 'soft'
   className?: string
+  override?: string
   label?: string
 }
 
-export function ResumeButton({ variant = 'ghost', className, label }: ResumeButtonProps) {
+export function ResumeButton({ override, variant = 'ghost', className, label }: ResumeButtonProps) {
   // A published PDF is always the better answer: nobody emails a stranger to
   // ask for a résumé, they just leave. The mailto survives only as the
   // fallback for when no file has been published yet.
-  const { resumePath, email, name } = portfolio.person
+  const resumePath = override || portfolio.person.resumePath
+  const { email, name } = portfolio.person
   const hasFile = resumePath.length > 0
 
   return (

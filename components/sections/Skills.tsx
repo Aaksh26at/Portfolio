@@ -1,10 +1,10 @@
-import { portfolio } from '@/data/portfolio'
+import type { Career } from '@/lib/admin-content'
 import { Badge } from '@/components/ui/Badge'
 import { Panel } from '@/components/ui/Panel'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
-export function Skills() {
+export function Skills({ career }: { career: Career }) {
   return (
     // The one section that keeps the 0.72/1.28 split-head — a matrix
     // genuinely wants a wide right column.
@@ -41,7 +41,7 @@ export function Skills() {
           </div>
 
           <Reveal variant="stagger" step={0.05} amount={0.1}>
-            {portfolio.skills.map((group) => {
+            {career.skills.map((group) => {
               const strongCount = group.skills.filter((skill) => skill.level === 'Strong').length
               return (
                 <div

@@ -22,12 +22,13 @@ Use the same variables in local `.env.local` if you want to test locally. Do not
 ## What the workspace manages
 
 - **Overview:** real published and featured project counts, new messages among the latest 100, and service configuration status.
-- **Profile:** hero copy, name, role, location, public contact details and about paragraphs. Existing employment, education, social profiles and résumé file remain in their source files.
+- **Profile:** hero copy, name, role, location, public contact details and about paragraphs. The role also appears in the homepage byline.
+- **Career** manages recruiter copy, target roles, experience, skill groups, education and certificates. Use the arrows to reorder entries. The first role is shown in the recruiter brief. Each list requires at least one entry. Paste a public HTTPS resume link or leave it blank for the bundled PDF. Older records automatically use the original career details.
 - **Projects:** add, edit, duplicate, unpublish or remove case studies; choose categories and featured cards. New entries start as unpublished drafts. Publish only complete, fact-checked entries. Changing a slug changes its URL. Homepage and case-study text use the saved data without a rebuild.
 - **Inbox:** newest 100 submissions stored after activation, with read/archive controls and a reply link opening your email app. Older emails are not imported. Resend acceptance means the provider accepted the notification; it is not proof of inbox delivery.
 - **Settings:** export the editor's content as JSON and open analytics, hosting and database dashboards. Backups export content only, not contact messages or credentials. Traffic totals stay in GA4 rather than displaying made-up counts.
 
-Changes are published only by **Save changes**. Concurrent saves are checked with database revisions: if another session saved first, reload before overwriting. An unavailable database never gets a fake save confirmation. Public pages fall back to checked-in content during a storage outage.
+Discard resets every section to the last loaded or saved version. Export draft downloads the current editor content, including unpublished work. Changes are published only by **Save changes**. Concurrent saves are checked with database revisions: if another session saved first, reload before overwriting. An unavailable database never gets a fake save confirmation. Public pages fall back to checked-in content during a storage outage.
 
 ## Access and recovery
 

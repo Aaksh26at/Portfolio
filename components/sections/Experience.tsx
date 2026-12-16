@@ -1,9 +1,9 @@
+import type { Career } from '@/lib/admin-content'
 import { Briefcase, MapPin } from 'lucide-react'
-import { portfolio } from '@/data/portfolio'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
-export function Experience() {
+export function Experience({ career }: { career: Career }) {
   return (
     // Same ledger rhythm as Education — period at the left edge, rule-separated
     // rows — so work and study read as one continuous record rather than two
@@ -16,11 +16,10 @@ export function Experience() {
           index={2}
           scale="md"
           measure="wide"
-          description="My current role: turning accounting and operational workflows into practical Python applications."
+          description={career.experience[0].role + " at " + career.experience[0].organisation}
         />
-
         <ol className="mt-14 border-t border-[var(--color-rule)]">
-          {portfolio.experience.map((role, index) => (
+          {career.experience.map((role, index) => (
             <Reveal
               key={`${role.organisation}-${role.role}`}
               variant="fade-rise"

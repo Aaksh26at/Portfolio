@@ -3,7 +3,8 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { ResumeButton } from '@/components/ui/ResumeButton'
 import { defaultContent, type SiteContent } from '@/lib/admin-content'
 
-export function Introduction({ profile = defaultContent.profile, showTallyDemo }: {
+export function Introduction({ resume, profile = defaultContent.profile, showTallyDemo }: {
+  resume?: string
   showTallyDemo: boolean
   profile?: SiteContent['profile']
 }) {
@@ -11,12 +12,12 @@ export function Introduction({ profile = defaultContent.profile, showTallyDemo }
     <section id="home" aria-labelledby="intro-title" className="studio-intro">
       <div className="container-page studio-layout">
         <div>
-          <p className="studio-byline">{profile.name} · {profile.location}</p>
+          <p className="studio-byline">{profile.name} / {profile.role} · {profile.location}</p>
           <h1 id="intro-title">{profile.heading} <em>{profile.headingAccent}</em></h1>
           <p className="studio-summary">{profile.introduction}</p>
           <div className="studio-actions">
             <a className="studio-work-link" href="#projects">Explore projects <ArrowDownRight size={17} /></a>
-            <ResumeButton label="Download résumé" />
+            <ResumeButton override={resume} label="Download résumé" />
           </div>
           <p className="studio-availability">{profile.availability}</p>
         </div>

@@ -2,12 +2,23 @@ import { portfolio } from '@/data/portfolio'
 import type { Project } from '@/types'
 
 export type ManagedProject = Project & { githubRepoId?: number; published: boolean; category: 'Automation' | 'AI & web' | 'Data science' }
+export const careerDefaults = {
+  experience: portfolio.experience, skills: portfolio.skills,
+  education: portfolio.education, certifications: portfolio.certifications,
+  resume: '', github: portfolio.github.profileUrl,
+  roles: portfolio.snapshot.roles,
+  summary: 'Python applications for business workflows, API integrations and practical AI tools.',
+  core: 'Python \u00b7 SQL \u00b7 Flask \u00b7 REST APIs \u00b7 PySide6 \u00b7 TallyPrime',
+}
+export type Career = typeof careerDefaults
 export type SiteContent = {
+  career: Career
   profile: { name: string; role: string; location: string; email: string; phone: string; availability: string; heading: string; headingAccent: string; introduction: string; about: string }
   projects: ManagedProject[]
 }
 
 export const defaultContent: SiteContent = {
+  career: careerDefaults,
   profile: {
     name: portfolio.person.name, role: portfolio.person.role, location: portfolio.person.location,
     email: portfolio.contact.email, phone: portfolio.contact.phone,
@@ -25,7 +36,7 @@ function text(value: unknown, max: number, required = true): string {
 }
 function url(value: unknown): string {
   const v = text(value, 1500, false)
-  if (v && !/^https:\/\//i.test(v)) throw new Error('Project links must start with https://.')
+  if (v && !/^https:\/\//i.test(v)) throw new Error('Links must start with https://.')
   if (v) { const u = new URL(v); if (u.username || u.password) throw new Error('Links must not contain credentials.') }
   return v
 }
@@ -67,5 +78,39 @@ export function validateContent(raw: unknown): SiteContent {
       links: { github: url(p.links.github || ''), demo: url(p.links.demo || ''), sourceLabel: text(p.links.sourceLabel || '', 100, false), demoLabel: text(p.links.demoLabel || '', 100, false) },
     } satisfies ManagedProject
   })
-  return { profile, projects }
+  return { profile, projects, career: validateCareer(r.career) }
+}
+
+function validateCareer(c: Career = careerDefaults): Career {
+  if (!c || typeof c !== "object") throw new Error("Invalid career details.")
+  function list<T>(items: T[], label: string) {
+    if (!Array.isArray(items) || !items.length || items.length > 40)
+      throw new Error('Keep between 1 and 40 entries in ' + label + '.')
+    return items
+  }
+  return {
+    resume: url(c.resume), github: url(text(c.github, 1500)),
+    roles: list(strings(c.roles, 12), 'target roles'),
+    summary: text(c.summary, 700), core: text(c.core, 500),
+    experience: list(c.experience, 'experience').map(e => ({
+      role: text(e.role, 180), organisation: text(e.organisation, 180),
+      location: text(e.location, 180), period: text(e.period, 120),
+      highlights: list(strings(e.highlights, 20), 'highlights'),
+    })),
+    education: list(c.education, 'education').map(e => ({
+      degree: text(e.degree, 240), institution: text(e.institution, 240),
+      location: text(e.location, 180, false), period: text(e.period, 120),
+    })),
+    certifications: list(c.certifications, 'certificates').map(e => ({
+      title: text(e.title, 240), provider: text(e.provider, 180), year: text(e.year, 40),
+      description: text(e.description, 2000, false), isSimulation: e.isSimulation === true,
+    })),
+    skills: list(c.skills, 'skill groups').map(g => {
+      if (!['code','chart','brain','dashboard','database','server'].includes(g.icon)) throw new Error('Choose a skill icon.')
+      return { title: text(g.title, 180), icon: g.icon, skills: list(g.skills, 'skills').map(item => {
+        if (!['Strong','Working knowledge','Familiar','Currently learning'].includes(item.level)) throw new Error('Choose a skill level.')
+        return { name: text(item.name, 120), level: item.level }
+      }) }
+    }),
+  }
 }
