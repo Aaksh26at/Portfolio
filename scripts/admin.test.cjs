@@ -70,3 +70,17 @@ test('owner sessions expire and password changes invalidate active sessions', t 
   t.mock.method(Date,'now',() => future)
   assert.equal(auth.validSession(fresh),false)
 })
+
+test('verification accepts public tokens but rejects markup and invalid URLs', () => {
+  const verification = 'abc_123-test-456'
+  const record = validateContent({...defaultContent, verification})
+  assert.equal(record.verification, verification)
+  assert.throws(() => validateContent({...record, verification:'<meta content="unexpected">'}))
+  const resume = '/api/resume/435cd913-823a-4813-893e-ccf00f500afd'
+  record.career.resume = resume
+  assert.equal(validateContent(record).career.resume, resume)
+  for (const invalid of [resume+'?token=bad', '/api/resume/../admin', '//other.example/file.pdf']) {
+    record.career.resume = invalid
+    assert.throws(() => validateContent(record))
+  }
+})

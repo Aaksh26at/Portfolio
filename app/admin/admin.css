@@ -28,3 +28,11 @@
 .admin-app .admin-nav-label,.admin-welcome>.admin-eyebrow{color:#36505b}
 .admin-stats>div:first-child small{color:#d6eaf1}
 .admin-app .admin-muted,.admin-app .admin-save-state:not(.is-dirty){color:#475c66}
+
+.traffic-bars{height:150px;display:flex;gap:4px;margin-top:1.5rem;background:repeating-linear-gradient(to bottom,#e1eaef 0 1px,transparent 1px 25%)}
+.traffic-bars>div{flex:1;display:flex;align-items:end;justify-content:center}
+.traffic-bars span{display:block;width:100%;max-width:52px;background:#145e67;border-radius:5px 5px 0 0}
+.traffic-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--a-line)}
+.career-tools button[aria-pressed=true]{background:#123a50;color:white}
+.admin-card:has(input[type=file]){margin-bottom:1rem}
+.admin-card input[type=file]{max-width:100%;margin:.85rem 0}

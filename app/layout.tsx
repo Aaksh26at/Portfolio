@@ -8,6 +8,7 @@ import './globals.css'
 import './redesign.css'
 import { siteConfig } from '@/lib/site'
 import { portfolio } from '@/data/portfolio'
+import { publicContent } from '@/lib/admin-store'
 import { Analytics } from '@/components/Analytics'
 import { ScrollDepth } from '@/components/motion/ScrollDepth'
 
@@ -30,6 +31,7 @@ const themeBootScript = `
 `
 
 export const metadata: Metadata = {
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
@@ -124,10 +126,12 @@ function StructuredData() {
   )
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const verification = (await publicContent()).verification || process.env.GOOGLE_SITE_VERIFICATION
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {verification && <meta name="google-site-verification" content={verification} />}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="font-sans antialiased">

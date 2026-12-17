@@ -12,6 +12,7 @@ export const careerDefaults = {
 }
 export type Career = typeof careerDefaults
 export type SiteContent = {
+  verification?: string
   career: Career
   profile: { name: string; role: string; location: string; email: string; phone: string; availability: string; heading: string; headingAccent: string; introduction: string; about: string }
   projects: ManagedProject[]
@@ -78,7 +79,9 @@ export function validateContent(raw: unknown): SiteContent {
       links: { github: url(p.links.github || ''), demo: url(p.links.demo || ''), sourceLabel: text(p.links.sourceLabel || '', 100, false), demoLabel: text(p.links.demoLabel || '', 100, false) },
     } satisfies ManagedProject
   })
-  return { profile, projects, career: validateCareer(r.career) }
+  const verification = text(r.verification ?? '', 160, false)
+  if (verification && !/^[a-zA-Z0-9_-]{12,160}$/.test(verification)) throw new Error('Check the Google verification token in Analytics.')
+  return { profile, projects, career: validateCareer(r.career), verification }
 }
 
 function validateCareer(c: Career = careerDefaults): Career {
@@ -89,7 +92,7 @@ function validateCareer(c: Career = careerDefaults): Career {
     return items
   }
   return {
-    resume: url(c.resume), github: url(text(c.github, 1500)),
+    resume: typeof c.resume === 'string' && /^\/api\/resume\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(c.resume) ? c.resume : url(c.resume), github: url(text(c.github, 1500)),
     roles: list(strings(c.roles, 12), 'target roles'),
     summary: text(c.summary, 700), core: text(c.core, 500),
     experience: list(c.experience, 'experience').map(e => ({

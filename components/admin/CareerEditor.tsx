@@ -38,7 +38,7 @@ export function CareerEditor({value: c, onChange}: {value: Career; onChange: (ne
       <h2>Recruiter brief</h2>
       <p className="admin-muted">Use public HTTPS links. Leave the résumé blank to use the original PDF.</p>
       <div className="admin-form-grid">
-        {field('Résumé URL',c.resume,resume => patch({resume}))}
+        {!c.resume.startsWith('/api/resume/') && field('External resume URL',c.resume,resume => patch({resume}))}
         {field('GitHub profile in About',c.github,github => patch({github}))}
         {field('Summary',c.summary,summary => patch({summary}),2)}
         {field('Target roles, one per line',c.roles.join('\n'),v => patch({roles:v.split('\n')}),3)}

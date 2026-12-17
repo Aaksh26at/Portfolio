@@ -16,7 +16,10 @@ const presentation: Record<string, { title: string; category: Category; kind: st
   'customer-churn-prediction': { title: 'Customer Churn Analytics', category: 'Data science', kind: 'Machine learning / Decision support' },
 }
 
-export function SelectedWork({ projects = portfolio.projects }: { projects?: (typeof portfolio.projects[number] & Partial<Pick<ManagedProject, 'category'>>)[] }) {
+type Card = Pick<ManagedProject, 'title' | 'slug' | 'technologies' | 'year' | 'status' |
+  'category' | 'featured' | 'links' | 'tagline' | 'metrics' | 'keyResult'>
+
+export function SelectedWork({ projects }: { projects: Card[] }) {
   const [category, setCategory] = useState<Category>('All work')
   const featured = projects.filter(project => project.featured)
   const visible = featured.filter(project => category === 'All work' || (project.category || presentation[project.slug]?.category) === category)

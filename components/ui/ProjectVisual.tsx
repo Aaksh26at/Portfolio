@@ -165,7 +165,7 @@ function JobAgentVisual() {
   )
 }
 
-export function ProjectVisual({ project }: { project: Project }) {
+export function ProjectVisual({ project }: { project: Pick<Project, 'title' | 'slug' | 'technologies' | 'year' | 'status'> }) {
   const visual = project.slug === 'kalash-accounts'
     ? <AccountingVisual />
     : project.slug === 'next-move-job-agent'

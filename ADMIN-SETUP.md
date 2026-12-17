@@ -26,7 +26,7 @@ Use the same variables in local `.env.local` if you want to test locally. Do not
 - **Career** manages recruiter copy, target roles, experience, skill groups, education and certificates. Use the arrows to reorder entries. The first role is shown in the recruiter brief. Each list requires at least one entry. Paste a public HTTPS resume link or leave it blank for the bundled PDF. Older records automatically use the original career details.
 - **Projects:** add, edit, duplicate, unpublish or remove case studies; choose categories and featured cards. New entries start as unpublished drafts. Publish only complete, fact-checked entries. Changing a slug changes its URL. Homepage and case-study text use the saved data without a rebuild.
 - **Inbox:** newest 100 submissions stored after activation, with read/archive controls and a reply link opening your email app. Older emails are not imported. Resend acceptance means the provider accepted the notification; it is not proof of inbox delivery.
-- **Settings:** export the editor's content as JSON and open analytics, hosting and database dashboards. Backups export content only, not contact messages or credentials. Traffic totals stay in GA4 rather than displaying made-up counts.
+- **Settings:** export the editor's content as JSON and open analytics, hosting and database dashboards. Backups export content only, not contact messages or credentials. Analytics shows first-party daily totals. GA4 reports remain separate.
 
 Discard resets every section to the last loaded or saved version. Export draft downloads the current editor content, including unpublished work. Changes are published only by **Save changes**. Concurrent saves are checked with database revisions: if another session saved first, reload before overwriting. An unavailable database never gets a fake save confirmation. Public pages fall back to checked-in content during a storage outage.
 
@@ -37,3 +37,11 @@ Sessions use an HttpOnly, SameSite=Strict cookie, signed with a private server s
 To change the password or revoke all existing sessions, update `PORTFOLIO_ADMIN_PASSWORD` in Vercel and redeploy. Changing the session secret also revokes sessions. There is no public password-reset endpoint.
 
 When setting up a new environment, run the SQL before enabling the storage variables. If a migration or credential is wrong, the admin API reports a setup failure and the existing public content remains available.
+
+## Activity and PDF storage
+
+Run scripts/portfolio-metrics-resume.sql once per new Supabase environment. The service role writes daily aggregate counts in India time. No visitor IDs or form text enter these counters. Sessions are estimates per browser tab, and client counts can include automated traffic. No browser counts represent unique people or verified email deliveries.
+
+Under Career, upload a PDF up to 3 MiB, download it for review, then save to publish. The public route serves only the current uploaded file. Previously published or discarded files stay in the private table until an owner removes them. Exported JSON contains a reference, not PDF bytes. Retain your original separately.
+
+Under Analytics, paste the public verification tag from the URL-prefix property for https://www.aakshat.in/ and save. Verify in Google and submit sitemap.xml. The optional GOOGLE_SITE_VERIFICATION environment token acts as a fallback. Search Console permissions and GA4 access are separate.

@@ -1,3 +1,4 @@
+import { count } from './metrics'
 /** Optional GA4 events. Visitor-entered contact content is never included. */
 const configuredId = process.env.NEXT_PUBLIC_GA_ID?.trim() ?? ''
 export const GA_ID = /^G-[A-Z0-9]{6,20}$/.test(configuredId) ? configuredId : ''
@@ -37,13 +38,16 @@ export function initializeAnalytics(): GtagWindow | null {
 
 /** Only allow fixed identifiers, never names, email addresses or message text. */
 export function track(event: AnalyticsEvent, params: Record<string, unknown> = {}): void {
+  if (event === 'resume_download') count('resume')
+  if (event === 'demo_start') count('demo')
+  if (event === 'contact_submit') count(params.intent === 'hiring' || params.intent === 'project' ? params.intent : 'other')
   const w = initializeAnalytics()
   if (!w) return
   const safe: Record<string, string> = {}
   if (event === 'project_view' && typeof params.project === 'string' && /^[a-z0-9-]{1,80}$/.test(params.project)) {
     safe.project = params.project
   }
-  if (event === 'resume_download') safe.resume_source = params.source === 'external' ? 'external' : 'bundled'
+  if (event === 'resume_download') safe.resume_source = params.source === 'uploaded' ? 'uploaded' : params.source === 'external' ? 'external' : 'bundled'
   if (event === 'demo_start' && (params.project === 'kalash-accounts' || params.project === 'next-move-job-agent')) {
     safe.project = params.project
   }
