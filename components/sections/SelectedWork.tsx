@@ -27,7 +27,7 @@ export function SelectedWork({ projects }: { projects: Card[] }) {
   return (
     <section id="projects" className="section surface surface--paper work-section">
       <div className="container-page">
-        <div className="section-intro"><h2>Selected projects</h2></div>
+        <div className="section-intro"><h1>Selected projects</h1></div>
         <div className="work-toolbar"><div className="work-filters" role="group" aria-label="Filter projects">{categories.map(item => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div><p className="work-count" role="status" aria-live="polite">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</p></div>
         <div className="work-grid">{visible.map(project => {
           const item = presentation[project.slug]

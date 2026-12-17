@@ -15,7 +15,7 @@ export async function Footer() {
         <div className="flex flex-col gap-6 border-t border-[var(--color-rule)] pt-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
             <Link
-              href="/#home"
+              href="/"
               className="font-outlier whitespace-nowrap text-base font-bold text-ink"
             >
               {portfolio.person.initials}

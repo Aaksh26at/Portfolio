@@ -1,3 +1,4 @@
+import { pages } from '@/lib/pages'
 import type { MetadataRoute } from 'next'
 import { siteConfig } from '@/lib/site'
 import { publicContent } from '@/lib/admin-store'
@@ -21,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 1,
     },
+    ...pages.map(page => ({ url: base + "/" + page.id })),
     ...projectRoutes,
   ]
 }

@@ -11,9 +11,9 @@ export function Experience({ career }: { career: Career }) {
     <section id="experience" data-world="4" className="section surface surface--inset">
       <div className="container-page">
         <SectionHeading
-          title="Building beyond the side project."
-          eyebrow="Experience"
-          index={2}
+          title="Professional experience"
+          eyebrow="Career"
+          as="h1"
           scale="md"
           measure="wide"
           description={career.experience[0].role + " at " + career.experience[0].organisation}

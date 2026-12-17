@@ -12,8 +12,8 @@ export function Skills({ career }: { career: Career }) {
       <div className="container-page">
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-16">
           <SectionHeading
-            title="The tools behind the work."
-            index={3}
+            title="Technical skills"
+            as="h1"
             scale="md"
             mark="line"
             measure="wide"

@@ -104,7 +104,7 @@ export function Contact({ publicContact }: { publicContact?: Pick<typeof portfol
         <div>
           <SectionHeading
             title="Have a role in mind?"
-            index={5}
+            as="h1"
             scale="md"
             measure="wide"
             reveal="mask-wipe"

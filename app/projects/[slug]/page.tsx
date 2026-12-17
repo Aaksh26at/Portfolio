@@ -77,7 +77,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <div className="container-page">
               <Reveal variant="fade-rise">
                 <Link
-                  href="/#projects"
+                  href="/projects"
                   className="link-underline inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-sm text-ink-muted transition-colors duration-150 hover:text-ink"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -238,7 +238,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               <Reveal variant="fade-rise">
                 <div className="mt-14 flex flex-wrap gap-3 border-t border-[var(--color-rule-strong)] pt-8">
-                  <Link prefetch={false} className="studio-work-link" href="/#project-enquiry">Discuss a similar project</Link>
+                  <Link prefetch={false} className="studio-work-link" href="/contact#project-enquiry">Discuss a similar project</Link>
                   {project.links.github ? (
                     <MagneticButton href={project.links.github} variant="ghost" external iconTrail={false}>
                       <Github className="h-4 w-4" aria-hidden="true" />

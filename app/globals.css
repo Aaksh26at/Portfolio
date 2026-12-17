@@ -485,7 +485,6 @@
 }
 
 .studio-intro .mobile-demo {display:none}
-.studio-intro .project-contact {margin-bottom:.85rem}
 #project-enquiry {scroll-margin-top:6rem}
 @media(max-width: 767px){
   .studio-intro {padding-top:2.75rem}
