@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Check, Copy, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { portfolio } from '@/data/portfolio'
 import { isValidEmail } from '@/lib/utils'
@@ -16,6 +16,16 @@ export function Contact({ publicContact }: { publicContact?: Pick<typeof portfol
   const [uncertain, setUncertain] = useState(false)
   const [copied, setCopied] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '', company: '' })
+
+  useEffect(() => {
+    function applyEnquiry() {
+      if (window.location.hash !== '#project-enquiry') return
+      setForm(current => current.subject.trim() ? current : { ...current, subject: 'Project enquiry' })
+    }
+    applyEnquiry()
+    window.addEventListener('hashchange', applyEnquiry)
+    return () => window.removeEventListener('hashchange', applyEnquiry)
+  }, [])
 
   const mailtoHref = `mailto:${contact.email}?subject=${encodeURIComponent(form.subject || 'Hello from your portfolio')}&body=${encodeURIComponent(`${form.message}\n\n— ${form.name}`)}`
 
@@ -125,7 +135,7 @@ export function Contact({ publicContact }: { publicContact?: Pick<typeof portfol
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} aria-describedby="contact-status" aria-busy={status === 'submitting'} noValidate className="panel p-6 sm:p-9 lg:p-10" data-tone="raised" data-elev="3">
+        <form id="project-enquiry" onSubmit={handleSubmit} aria-describedby="contact-status" aria-busy={status === 'submitting'} noValidate className="panel p-6 sm:p-9 lg:p-10" data-tone="raised" data-elev="3">
           <div className="absolute -left-[9999px]" aria-hidden="true">
             <label htmlFor="company">Company</label>
             <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" value={form.company} onChange={(event) => setForm({ ...form, company: event.target.value })} />

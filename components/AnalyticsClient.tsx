@@ -12,5 +12,5 @@ export function AnalyticsClient({ projectSlugs }: { projectSlugs: string[] }) {
     trackProjectRoute(pathname, projectSlugs)
   }, [pathname, projectSlugs])
   if (pathname.startsWith('/admin')) return null
-  return <Script id="portfolio-ga4" src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+  return <Script id="portfolio-ga4" src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
 }

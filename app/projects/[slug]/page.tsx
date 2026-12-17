@@ -27,23 +27,33 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const content = await publicContent()
   const project = content.projects.find((item) => item.slug === slug && item.published)
   if (!project) return { title: 'Project not found' }
+  const titles: Record<string,string> = {
+    'kalash-accounts': 'Bank Statement to Tally Automation',
+    'ai-resume-analyzer': 'AI Resume Matcher and Skill Gap Report',
+    'customer-churn-prediction': 'Customer Churn Prediction Dashboard',
+    'next-move-job-agent': 'Next Move AI Job Search Agent',
+  }
+  const title = titles[slug] || project.title
+  const description = slug === 'ai-resume-analyzer' && project.tagline.length < 70
+    ? 'Compare a resume with a job description, identify missing skills and see how this Python NLP project calculates a match score.'
+    : project.tagline || project.description
   return {
-    title: project.title,
-    description: project.tagline || project.description,
+    title,
+    description,
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
     openGraph: {
       type: 'article',
       url: `/projects/${project.slug}`,
-      title: `${project.title} — Aakshat Agarwal`,
-      description: project.tagline || project.description,
+      title: `${title} — Aakshat Agarwal`,
+      description,
       images: ['/opengraph-image'],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${project.title} — Aakshat Agarwal`,
-      description: project.tagline || project.description,
+      title: `${title} — Aakshat Agarwal`,
+      description,
       images: ['/opengraph-image'],
     },
   }
@@ -82,11 +92,11 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   scale="md"
                   mark="none"
                   measure="wide"
-                  reveal="mask-wipe"
+                  reveal="none"
                   description={project.description}
                 />
 
-                <Reveal variant="fade-rise" delay={0.12}>
+                <div>
                   <p className="signal-label">Primary result</p>
                   <p className="mt-3 font-display text-2xl font-bold leading-snug tracking-[var(--track-display)] text-ink">
                     {project.keyResult}
@@ -101,7 +111,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                       </li>
                     ))}
                   </ul>
-                </Reveal>
+                </div>
               </div>
             </div>
           </header>
@@ -226,6 +236,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
               <Reveal variant="fade-rise">
                 <div className="mt-14 flex flex-wrap gap-3 border-t border-[var(--color-rule-strong)] pt-8">
+                  <Link prefetch={false} className="studio-work-link" href="/#project-enquiry">Discuss a similar project</Link>
                   {project.links.github ? (
                     <MagneticButton href={project.links.github} variant="ghost" external iconTrail={false}>
                       <Github className="h-4 w-4" aria-hidden="true" />

@@ -483,3 +483,14 @@
 @media (min-width: 860px) {
   .studio-layout:has(.voucher-feature) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 }
+
+.studio-intro .mobile-demo {display:none}
+.studio-intro .project-contact {margin-bottom:.85rem}
+#project-enquiry {scroll-margin-top:6rem}
+@media(max-width: 767px){
+  .studio-intro {padding-top:2.75rem}
+  .studio-intro .mobile-demo {display:inline-flex;margin-top:.9rem}
+  .studio-actions {margin:1.15rem 0 .9rem}
+  article .section--hero {padding-block-start:2.75rem}
+  article .section--hero .mt-10 {margin-top:1.5rem}
+}

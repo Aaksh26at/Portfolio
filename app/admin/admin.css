@@ -24,3 +24,7 @@
 
 .studio-review{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 1.25rem;border:1px solid #e8cb93;background:#fff9ed;color:#69430c;border-radius:14px;margin-bottom:1rem}
 .studio-review p{text-transform:capitalize;font-size:.88rem}
+
+.admin-app .admin-nav-label,.admin-welcome>.admin-eyebrow{color:#36505b}
+.admin-stats>div:first-child small{color:#d6eaf1}
+.admin-app .admin-muted,.admin-app .admin-save-state:not(.is-dirty){color:#475c66}

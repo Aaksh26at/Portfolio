@@ -58,20 +58,22 @@ export function Skills({ career }: { career: Career }) {
                   <span className="tnum font-mono text-2xl font-semibold text-signal-strong" role="cell">
                     {String(group.skills.length).padStart(2, '0')}
                   </span>
-                  <ul className="flex flex-wrap gap-2" role="cell">
-                    {group.skills.map((skill) => (
-                      <li key={skill.name}>
-                        <Badge
-                          tone={skill.level === 'Strong' ? 'signal' : 'neutral'}
-                          variant={skill.level === 'Strong' ? 'soft' : 'outline'}
-                          size="md"
-                          title={skill.level}
-                        >
-                          {skill.name}
-                        </Badge>
-                      </li>
-                    ))}
-                  </ul>
+                  <div role="cell">
+                    <ul className="flex flex-wrap gap-2">
+                      {group.skills.map((skill) => (
+                        <li key={skill.name}>
+                          <Badge
+                            tone={skill.level === 'Strong' ? 'signal' : 'neutral'}
+                            variant={skill.level === 'Strong' ? 'soft' : 'outline'}
+                            size="md"
+                            title={skill.level}
+                          >
+                            {skill.name}
+                          </Badge>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               )
             })}

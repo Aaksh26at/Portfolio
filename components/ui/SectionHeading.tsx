@@ -111,7 +111,7 @@ export function SectionHeading({
       </Reveal>
 
       {description ? (
-        <Reveal variant="fade-rise" delay={0.08}>
+        <Reveal variant={reveal === 'none' ? 'none' : 'fade-rise'} delay={0.08}>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
             {description}
           </p>

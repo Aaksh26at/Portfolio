@@ -15,10 +15,12 @@ export function Introduction({ resume, profile = defaultContent.profile, showTal
           <p className="studio-byline">{profile.name} / {profile.role} · {profile.location}</p>
           <h1 id="intro-title">{profile.heading} <em>{profile.headingAccent}</em></h1>
           <p className="studio-summary">{profile.introduction}</p>
+          {showTallyDemo && <Link href="/projects/kalash-accounts#demo" className="case-link mobile-demo">Watch the voucher demo <ArrowUpRight size={16} /></Link>}
           <div className="studio-actions">
             <a className="studio-work-link" href="#projects">Explore projects <ArrowDownRight size={17} /></a>
             <ResumeButton override={resume} label="Download résumé" />
           </div>
+          <a className="case-link project-contact" href="#project-enquiry">Discuss an automation project <ArrowUpRight size={16} /></a>
           <p className="studio-availability">{profile.availability}</p>
         </div>
         {showTallyDemo && (

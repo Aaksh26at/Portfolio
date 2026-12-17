@@ -26,7 +26,7 @@ export function Header({ name = portfolio.person.name }: { name?: string }) {
   return (
     <header ref={root} className="site-header">
       <nav className="container-page header-inner" aria-label="Primary">
-        <Link href="/#home" className="site-wordmark" aria-label={`${name} — home`}><span className="wordmark-icon">aa<span>.</span></span><span className="wordmark-name">{name}<span>Python & automation</span></span></Link>
+        <Link href="/#home" className="site-wordmark"><span className="wordmark-icon" aria-hidden="true">aa<span>.</span></span><span className="wordmark-name">{name}<span>Python & automation</span></span></Link>
         <ul className="desktop-nav">{links.map(link => <li key={link.id}><Link href={`/#${link.id}`} aria-current={active === link.id ? 'location' : undefined}>{link.label}</Link></li>)}</ul>
         <div className="header-actions"><ThemeToggle /><Link className="header-contact" href="/#contact">Let’s talk<ArrowUpRight size={15} aria-hidden="true" /></Link><button ref={toggle} type="button" className="menu-toggle" onClick={() => setOpen(value => !value)} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-menu">{open ? <X size={20} /> : <Menu size={20} />}</button></div>
       </nav>

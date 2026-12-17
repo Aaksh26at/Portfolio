@@ -31,7 +31,7 @@ export function ResumeButton({ override, variant = 'ghost', className, label }: 
       variant={variant}
       className={className}
       onClick={() => track(hasFile ? 'resume_download' : 'email_click')}
-      ariaLabel={hasFile ? `Download ${name}'s résumé (PDF)` : `Request ${name}'s résumé by email`}
+      ariaLabel={label || (hasFile ? "Download r\u00e9sum\u00e9" : "Request r\u00e9sum\u00e9")}
     >
       <FileText className="h-4 w-4" aria-hidden="true" />
       {label ?? (hasFile ? 'Download Résumé' : 'Request Résumé')}
