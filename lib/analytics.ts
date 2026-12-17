@@ -7,6 +7,7 @@ export type AnalyticsEvent =
   | 'github_click'
   | 'linkedin_click'
   | 'project_view'
+  | 'demo_start'
   | 'contact_submit'
   | 'email_click'
 
@@ -42,7 +43,13 @@ export function track(event: AnalyticsEvent, params: Record<string, unknown> = {
   if (event === 'project_view' && typeof params.project === 'string' && /^[a-z0-9-]{1,80}$/.test(params.project)) {
     safe.project = params.project
   }
-  if (event === 'resume_download') safe.file_name = 'aakshat-agarwal.pdf'
+  if (event === 'resume_download') safe.resume_source = params.source === 'external' ? 'external' : 'bundled'
+  if (event === 'demo_start' && (params.project === 'kalash-accounts' || params.project === 'next-move-job-agent')) {
+    safe.project = params.project
+  }
+  if (event === 'contact_submit') {
+    safe.enquiry_type = params.intent === 'project' || params.intent === 'hiring' ? params.intent : 'other'
+  }
   if (event === 'contact_submit') safe.form_id = 'portfolio_contact'
   w.gtag?.('event', event, { ...safe, send_to: GA_ID, transport_type: 'beacon' })
 }

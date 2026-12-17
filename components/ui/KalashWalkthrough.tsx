@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/analytics'
 import { useEffect, useState } from 'react'
 
 const stages = [
@@ -43,6 +44,7 @@ export function KalashWalkthrough() {
   }, [elapsed])
 
   function togglePlayback() {
+    if (!playing && (elapsed === 0 || elapsed === duration)) track('demo_start', { project: 'kalash-accounts' })
     if (elapsed === duration) setElapsed(0)
     setPlaying(!playing)
   }

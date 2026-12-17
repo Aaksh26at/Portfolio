@@ -15,12 +15,20 @@ export function Contact({ publicContact }: { publicContact?: Pick<typeof portfol
   const [error, setError] = useState('')
   const [uncertain, setUncertain] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [intent, setIntent] = useState('other')
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '', company: '' })
+
+  function chooseIntent(next: string) {
+    setIntent(next)
+    const subject = next === 'hiring' ? 'Role enquiry' : next === 'project' ? 'Project enquiry' : ''
+    setForm(current => current.subject.trim() && !['Role enquiry','Project enquiry'].includes(current.subject)
+      ? current : { ...current, subject })
+  }
 
   useEffect(() => {
     function applyEnquiry() {
-      if (window.location.hash !== '#project-enquiry') return
-      setForm(current => current.subject.trim() ? current : { ...current, subject: 'Project enquiry' })
+      if (window.location.hash === '#project-enquiry') chooseIntent('project')
+      if (window.location.hash === '#role-enquiry') chooseIntent('hiring')
     }
     applyEnquiry()
     window.addEventListener('hashchange', applyEnquiry)
@@ -68,7 +76,7 @@ export function Contact({ publicContact }: { publicContact?: Pick<typeof portfol
       })
       const data = (await response.json()) as { ok: boolean; accepted?: boolean; reason?: string; error?: string }
       if (!response.ok || !data.ok) throw new Error(data.error ?? 'The message could not be sent. Try email instead.')
-      if (data.accepted) track('contact_submit')
+      if (data.accepted) track('contact_submit', { intent })
       setUncertain(data.reason === 'delivery_uncertain')
       setStatus(data.accepted ? 'success' : 'fallback')
     } catch (caught) {
@@ -149,7 +157,18 @@ export function Contact({ publicContact }: { publicContact?: Pick<typeof portfol
             <Send className="h-7 w-7 text-signal" aria-hidden="true" />
           </div>
 
-          <div className="mt-9 grid gap-5 sm:grid-cols-2">
+          <fieldset id="role-enquiry" className="mt-8 scroll-mt-28" disabled={status === 'submitting'}>
+            <legend className="mb-3 text-sm font-medium text-ink">What would you like to discuss?</legend>
+            <div className="flex flex-wrap gap-2">
+              {Object.entries({ hiring: 'Hiring', project: 'Freelance project', other: 'Other' }).map(([key, label]) =>
+                <label key={key} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--color-rule-strong)] px-3 text-sm text-ink">
+                  <input type="radio" name="intent" checked={intent === key} value={key} onChange={() => chooseIntent(key)} />
+                  {label}
+                </label>
+              )}
+            </div>
+          </fieldset>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className="mb-2 block text-sm font-medium text-ink">Name</label>
               <input id="name" name="name" type="text" maxLength={120} required aria-required="true" autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className={inputBase} placeholder="Aarav Mehta" />
@@ -172,7 +191,7 @@ export function Contact({ publicContact }: { publicContact?: Pick<typeof portfol
 
           <div className="min-h-7" id="contact-status">
             {error ? <p role="alert" className="mt-3 text-sm text-[var(--color-error)]">{error}</p> : null}
-            {status === 'success' ? <p role="status" className="mt-3 text-sm text-[var(--color-success)]">Your message has been submitted. Thank you for getting in touch.</p> : null}
+            {status === 'success' ? <p role="status" className="mt-3 text-sm font-semibold text-ink">Your message has been submitted. Thank you for getting in touch.</p> : null}
             {status === 'fallback' ? (
               <p role="status" className="mt-3 text-sm text-ink-muted">{uncertain ? 'We couldn’t confirm delivery.' : 'The form couldn’t send your message.'} Your message is still here. <a href={mailtoHref} className="font-semibold text-signal-strong underline">Open this message in your email app</a>.</p>
             ) : null}

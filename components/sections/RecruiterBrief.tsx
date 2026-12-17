@@ -15,7 +15,7 @@ export function RecruiterBrief({ career, location = portfolio.person.location }:
             <p>{career.summary}</p>
             <div className="recruiter-actions">
               <ResumeButton override={career.resume} variant="primary" label="Download résumé" />
-              <a href="#contact" className="case-link">Discuss a role<ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a href="#role-enquiry" className="case-link">Discuss a role<ArrowUpRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
           <dl className="recruiter-facts">
