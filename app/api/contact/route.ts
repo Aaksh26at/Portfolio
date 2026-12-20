@@ -1,3 +1,4 @@
+import { allowLogin, sameOrigin } from '@/lib/admin-auth'
 import { NextResponse } from 'next/server'
 import { saveMessage, messageDelivery } from '@/lib/admin-store'
 
@@ -64,6 +65,14 @@ export async function POST(request: Request) {
   const { name, email, subject, message } = body
   if (!name || !subject || !message || !isValidEmail(email) || /[\r\n]/.test(subject)) {
     return NextResponse.json({ ok: false, error: 'Please provide a name, valid email, subject and message.' }, { status: 422 })
+  }
+  if (request.headers.has('origin') && !sameOrigin(request))
+    return NextResponse.json({ok:false,error:'Invalid origin.'},{status:403})
+  try {
+    if (!await allowLogin(request,'contact'))
+      return NextResponse.json({ok:false,error:'Try again in 15 minutes.'},{status:429,headers:{'Retry-After':'900'}})
+  } catch {
+    return NextResponse.json({ok:false,error:'Please use the email link.'},{status:503})
   }
   const apiKey = process.env.RESEND_API_KEY?.trim()
   let inboxId: string | null = null

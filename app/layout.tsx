@@ -1,3 +1,4 @@
+import { headers } from 'next/headers'
 import type { Metadata, Viewport } from 'next'
 import '@fontsource-variable/ibm-plex-sans'
 // No variable build of IBM Plex Mono exists on Fontsource — two static
@@ -76,7 +77,7 @@ export const metadata: Metadata = {
 }
 
 /** JSON-LD structured data (Person + WebSite) for rich results. */
-function StructuredData() {
+function StructuredData({nonce}: {nonce?:string}) {
   const person = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -119,20 +120,21 @@ function StructuredData() {
     publisher: { '@id': `${siteConfig.url}/#person` },
   }
   return (
-    <script
+    <script nonce={nonce}
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify([person, website]) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([person, website]).replaceAll('<','\\u003c') }}
     />
   )
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const nonce = (await headers()).get('x-nonce') || undefined
   const verification = (await publicContent()).verification || process.env.GOOGLE_SITE_VERIFICATION
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         {verification && <meta name="google-site-verification" content={verification} />}
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="font-sans antialiased">
         <a
@@ -141,7 +143,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           Skip to content
         </a>
-        <StructuredData />
+        <StructuredData nonce={nonce} />
         <ScrollDepth />
         {children}
         <Analytics />

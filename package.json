@@ -17,9 +17,10 @@
     "@react-three/fiber": "9.7.0",
     "framer-motion": "12.43.0",
     "lucide-react": "0.451.0",
-    "next": "15.5.22",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "next": "15.5.31",
+    "otpauth": "9.6.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "three": "0.169.0"
   },
   "devDependencies": {
@@ -29,9 +30,14 @@
     "@types/three": "0.169.0",
     "autoprefixer": "10.4.20",
     "eslint": "8.57.1",
-    "eslint-config-next": "15.5.22",
+    "eslint-config-next": "15.5.31",
     "postcss": "8.5.25",
     "tailwindcss": "3.4.13",
     "typescript": "5.6.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.25"
+    }
   }
 }

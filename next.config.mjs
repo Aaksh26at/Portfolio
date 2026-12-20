@@ -1,6 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  async headers() {
+    const headers = {
+      'X-Frame-Options': 'DENY',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      'Strict-Transport-Security': 'max-age=63072000',
+    }
+    return [{ source: '/:path*', headers: Object.entries(headers).map(([key,value]) => ({key,value})) }]
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

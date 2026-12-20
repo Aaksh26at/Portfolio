@@ -10,12 +10,13 @@ const source = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText
 const env = {}
+let allowed = true
 let fetchCalls = []
 let provider = async () => Response.json({ id: 'test-message-id' })
 let inboxId = null
 let inboxFails = false
 const inboxUpdates = []
-const customRequire = id => id === '@/lib/admin-store' ? {
+const customRequire = id => id === '@/lib/admin-auth' ? {allowLogin: async()=>allowed,sameOrigin:()=>true} : id === '@/lib/admin-store' ? {
   saveMessage: async () => { if (inboxFails) throw new Error('offline'); return inboxId },
   messageDelivery: async (id, status) => { if (id) inboxUpdates.push(status) },
 } : require(id)
@@ -80,6 +81,9 @@ async function main() {
   inboxFails = true
   provider = async () => Response.json({ id: 'test-message-id' })
   assert.equal((await post(valid, 200)).accepted, true, 'Storage outage must not stop email notifications')
+  allowed = false
+  await post(valid,429)
+  assert.equal(fetchCalls.length,0)
   console.log(`PASS: ${checks} contact-route cases; validation, size limits, bot field, email escaping, reply-to and provider failure handling`)
 }
 main().catch(error => { console.error(error); process.exitCode = 1 })

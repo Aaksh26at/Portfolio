@@ -10,7 +10,7 @@ const source = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText
 function load(id, browser = true) {
-  const sandbox = { exports: {}, process: { env: { NEXT_PUBLIC_GA_ID: id } } }
+  const sandbox = { require: name => { assert.equal(name, './metrics'); return { count() {} } }, exports: {}, process: { env: { NEXT_PUBLIC_GA_ID: id } } }
   if (browser) sandbox.window = {}
   vm.runInNewContext(source, sandbox, { filename: file })
   return { api: sandbox.exports, window: sandbox.window }
@@ -30,7 +30,7 @@ assert.equal(window.dataLayer[1][0], 'config')
 assert.equal(window.dataLayer[1][1], 'G-ABC1234567')
 assert.equal(window.dataLayer[1][2].allow_google_signals, false)
 assert.equal(window.dataLayer[2][1], 'resume_download')
-assert.equal(window.dataLayer[2][2].file_name, 'aakshat-agarwal.pdf')
+assert.equal(window.dataLayer[2][2].resume_source, 'bundled')
 assert.equal(window.dataLayer[2][2].transport_type, 'beacon')
 const slugs = ['kalash-accounts', 'next-move-job-agent']
 api.trackProjectRoute('/', slugs)

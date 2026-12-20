@@ -6,6 +6,7 @@ const assert = require('node:assert/strict')
 const ts = require('typescript')
 const root = path.resolve(__dirname, '..')
 const env = { NODE_ENV: 'production' }
+let factor = null, lastStep = 0, revoked = false
 let cookieValue
 let fetchImpl = async () => { throw new Error('Unexpected network request') }
 const modules = new Map()
@@ -22,7 +23,20 @@ function load(file) {
     if (id.startsWith('.')) return load(path.relative(root,path.resolve(path.dirname(full), id + '.ts')))
     return require(id)
   }
-  vm.runInNewContext(source, { exports: mod.exports, require: customRequire, process: { env }, Request, Response, Headers, URL, Buffer, AbortSignal, structuredClone, Date, console: { warn() {} }, fetch: (...args) => fetchImpl(...args) }, { filename: full })
+  vm.runInNewContext(source, { exports: mod.exports, require: customRequire, process: { env }, Request, Response, Headers, URL, Buffer, AbortSignal, structuredClone, Date, console: { warn() {} }, fetch: (url,...args) => {
+    if(url.includes('/portfolio_sessions?')) return Response.json(revoked ? [] : [{expires:new Date(Date.now()+60000).toISOString()}])
+    if(url.includes('/portfolio_security?')) {
+      if (args[0]?.method==='PATCH') {
+        const next = JSON.parse(args[0].body).last_step
+        if (next <= lastStep || !url.includes('last_step=lt.'+next)) return Response.json([])
+        lastStep = next
+        return Response.json([{id:true}])
+      }
+      return Response.json([{secret:factor}])
+    }
+    if(url.includes('/portfolio_events?')) return Response.json([])
+    return fetchImpl(url,...args)
+  } }, { filename: full })
   return mod.exports
 }
 const auth = load('lib/admin-auth.ts'), content = load('lib/admin-content.ts'), store = load('lib/admin-store.ts')
@@ -62,6 +76,17 @@ async function main() {
   check(cookie.includes('HttpOnly') && cookie.includes('Secure') && cookie.includes('SameSite=strict'))
   cookieValue = auth.createSession()
   check((await dataRoute.PUT(request('content','PUT',{content:content.defaultContent, revision:0},'https://attacker.example'))).status === 403)
+  revoked = true
+  check(!await auth.isAdmin(), 'Revoked sessions are rejected')
+  revoked = false
+  const security = load('lib/security.ts')
+  factor = security.freshSecret()
+  const code = new (require('otpauth').TOTP)({secret:factor}).generate()
+  check(!await security.verify(undefined))
+  check(!await security.verify('abc'))
+  check(await security.verify(code))
+  check(!await security.verify(code),'Prevent authenticator code reuse')
+  factor = null
   const valid = content.validateContent(structuredClone(content.defaultContent))
   check(valid.projects.length > 0, 'Built-in content must be saveable')
   let invalid = structuredClone(valid); invalid.projects[0].links.demo = 'javascript:alert(1)'
