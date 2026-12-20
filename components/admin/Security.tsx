@@ -26,11 +26,14 @@ export function Security() {
           const r = await fetch('/api/admin/security',{method:'POST',headers:{'Content-Type':'application/json'},
             body:JSON.stringify({password:form.get('password'),code:form.get('code') || undefined})})
           if (r.status===429) {setError('Wait 15 minutes before trying again.');return}
-          if (!r.ok) throw Error()
+          if (r.status===401) {setError('Your session expired. Sign in again.');return}
+          if (r.status===403) {setError('Check your password and code. If setup expired, start again with a new key.');return}
+          if (r.status===409) {setError('Your security settings changed. Refresh to check your status.');return}
+          if (!r.ok) {setError('The server could not complete setup. Refresh to check your status before retrying.');return}
           const data = await r.json()
           if (data.ok) {window.location.reload();return}
           setKey(data.key)
-        } catch {setError('Check your password and code. Refresh to restart an expired setup.')}
+        } catch {setError('No confirmation received. Refresh to check your status before retrying.')}
         finally {setBusy(false)}
       }}>
         <label>Confirm admin password<input required type="password" autoComplete="current-password" name="password" /></label>

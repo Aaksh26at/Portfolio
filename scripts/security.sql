@@ -42,7 +42,7 @@ begin
  update public.portfolio_security set secret=candidate, pending=null, pending_until=null,last_step=step_no
  where id and secret is null and pending=candidate and pending_until>now();
  if not found then return false; end if;
- delete from public.portfolio_sessions;
+ delete from public.portfolio_sessions where expires > now();
  return true;
 end $$;
 revoke all on function public.portfolio_enable_factor(text,bigint) from public,anon,authenticated;
